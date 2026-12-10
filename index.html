@@ -14,9 +14,10 @@
       --border:       #1e2730;
       --border-hi:    #263040;
       --fg:           #dce8f0;
-      --fg-muted:     #64748b;
-      --fg-subtle:    #334155;
+      --fg-muted:     #8b9bb4;
+      --fg-subtle:    #64748b;
       --blue:         #4a9eff;
+      --blue-hi:      #8ec5ff;
       --blue-dim:     #1d3a5e;
       --blue-muted:   #0f1e30;
       --green:        #34d058;
@@ -37,7 +38,7 @@
       background: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       display: flex;
@@ -50,19 +51,16 @@
     }
 
     /* ── Background layers ── */
-
-    /* Fine dot grid */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(circle, rgba(74,158,255,0.12) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(74, 158, 255, 0.12) 1px, transparent 1px);
       background-size: 32px 32px;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Central radial glow behind card */
     .bg-glow {
       position: fixed;
       top: 50%;
@@ -79,35 +77,33 @@
       z-index: 0;
     }
 
-    /* Bottom edge fade */
     .bg-fade {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       height: 200px;
-      background: linear-gradient(to top, rgba(8,12,16,0.9), transparent);
+      background: linear-gradient(to top, rgba(8, 12, 16, 0.9), transparent);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* ── Card layout ── */
+    /* ── Card layout (native sizing, no zoom) ── */
     .card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 460px;
-      zoom: 1.25;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     /* ── Header ── */
     .header {
       padding: 4px 2px 16px;
       opacity: 0;
-      animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) 0.05s forwards;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
     }
 
     .profile-row {
@@ -118,25 +114,26 @@
     }
 
     .avatar {
-      width: 60px;
-      height: 60px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: linear-gradient(145deg, #1a2d4a 0%, #0c1824 100%);
       border: 1.5px solid var(--border-hi);
-      box-shadow: 0 0 0 3px rgba(74,158,255,0.07), inset 0 1px 0 rgba(255,255,255,0.05);
+      box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 600;
       color: var(--blue);
       letter-spacing: -0.5px;
       font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+      user-select: none;
     }
 
     .profile-name {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--fg);
       line-height: 1.2;
@@ -144,9 +141,9 @@
     }
 
     .profile-handle {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--fg-muted);
-      margin-top: 3px;
+      margin-top: 4px;
       font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
       letter-spacing: 0.01em;
     }
@@ -154,17 +151,17 @@
     .badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
+      gap: 6px;
+      padding: 4px 11px;
       border-radius: 20px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       border: 1px solid;
       letter-spacing: 0.01em;
@@ -173,7 +170,7 @@
     .badge-green {
       background: var(--green-bg);
       color: var(--green);
-      border-color: rgba(52,208,88,0.2);
+      border-color: rgba(52, 208, 88, 0.22);
     }
 
     .badge-dot {
@@ -186,35 +183,35 @@
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50%       { opacity: 0.4; }
+      50%      { opacity: 0.4; }
     }
 
     .role-tag {
-      font-size: 13px;
-      color: var(--fg-muted);
-      font-weight: 400;
+      font-size: 14.5px;
+      color: #a3b3c9;
+      font-weight: 500;
     }
 
     /* ── Section card ── */
     .section {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       opacity: 0;
-      animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) var(--delay, 0.1s) forwards;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.025);
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.1s) forwards;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.025);
     }
 
     .section-label {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--fg-subtle);
-      padding: 9px 14px 7px;
+      padding: 10px 16px 8px;
       border-bottom: 1px solid var(--border);
-      background: rgba(255,255,255,0.015);
+      background: rgba(255, 255, 255, 0.015);
     }
 
     /* ── Detail rows ── */
@@ -222,25 +219,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
+      gap: 12px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
+      text-decoration: none;
+      color: inherit;
     }
 
     .detail-row:last-child { border-bottom: none; }
-    .detail-row:hover { background: rgba(255,255,255,0.02); }
+
+    /* Interactive row state only */
+    a.detail-row {
+      transition: background 0.15s ease;
+    }
+
+    a.detail-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    a.detail-row:hover .detail-value.link {
+      color: var(--blue-hi);
+    }
+
+    a.detail-row:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+      background: rgba(74, 158, 255, 0.06);
+    }
 
     .detail-key {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
+      gap: 10px;
+      font-size: 14.5px;
       color: var(--fg-muted);
+      flex-shrink: 0;
     }
 
     .detail-icon {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       stroke: var(--fg-subtle);
       fill: none;
       stroke-width: 1.75;
@@ -249,40 +267,40 @@
       flex-shrink: 0;
     }
 
-    .detail-value { font-size: 13.5px; color: var(--fg); }
+    .detail-value {
+      font-size: 14.5px;
+      color: var(--fg);
+      text-align: right;
+    }
 
     .detail-value.link {
       color: var(--blue);
-      text-decoration: none;
       font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
-      font-size: 12.5px;
+      font-size: 13.5px;
       transition: color 0.15s ease;
+      word-break: break-all;
     }
-
-    .detail-value.link:hover { color: #8ec5ff; }
 
     /* ── Stack rows ── */
     .stack-row {
       display: flex;
       align-items: center;
-      gap: 13px;
-      padding: 10px 14px;
+      gap: 14px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
     }
 
     .stack-row:last-child { border-bottom: none; }
-    .stack-row:hover { background: rgba(255,255,255,0.02); }
 
     .stack-icon-wrap {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .ic-green  { background: var(--green-bg); }
@@ -293,8 +311,8 @@
     .ic-red    { background: var(--red-bg); }
 
     .stack-icon {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       fill: none;
       stroke-width: 1.9;
       stroke-linecap: round;
@@ -311,21 +329,18 @@
     .stack-text { flex: 1; min-width: 0; }
 
     .stack-label {
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--fg);
       line-height: 1.3;
     }
 
     .stack-sub {
-      font-size: 11px;
+      font-size: 12.5px;
       color: var(--fg-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
       line-height: 1.5;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* ── Animations ── */
@@ -333,56 +348,75 @@
       from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .header, .section {
+        opacity: 1;
+        animation: none;
+      }
+      .badge-dot {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 28px 14px; }
+      .avatar { width: 58px; height: 58px; font-size: 19px; }
+      .profile-name { font-size: 21px; }
+      .detail-row { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="bg-glow"></div>
-  <div class="bg-fade"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-fade" aria-hidden="true"></div>
 
-  <div class="card">
+  <main class="card">
 
     <!-- Header -->
-    <div class="header">
+    <header class="header">
       <div class="profile-row">
-        <div class="avatar">AK</div>
+        <div class="avatar" aria-hidden="true">AK</div>
         <div>
-          <div class="profile-name">Alexander Krischer</div>
+          <h1 class="profile-name">Alexander Krischer</h1>
           <div class="profile-handle">@krischer.dev</div>
         </div>
       </div>
       <div class="badges">
-        <span class="badge badge-green"><span class="badge-dot"></span>Available</span>
+        <span class="badge badge-green"><span class="badge-dot" aria-hidden="true"></span>Available</span>
         <span class="role-tag">Cloud Engineer</span>
       </div>
-    </div>
+    </header>
 
     <!-- Contact -->
-    <div class="section" style="--delay: 0.14s">
-      <div class="section-label">Contact</div>
-      <div class="detail-row">
+    <section class="section" style="--delay: 0.14s" aria-labelledby="contact-heading">
+      <h2 class="section-label" id="contact-heading">Contact</h2>
+
+      <a class="detail-row" href="mailto:alexander@krischer.dev">
         <div class="detail-key">
-          <svg class="detail-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
           Email
         </div>
-        <a class="detail-value link" href="mailto:alexander@krischer.dev">alexander@krischer.dev</a>
-      </div>
+        <span class="detail-value link">alexander@krischer.dev</span>
+      </a>
+
       <div class="detail-row">
         <div class="detail-key">
-          <svg class="detail-icon" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 14 8 14s8-8.75 8-14a8 8 0 0 0-8-8z"/></svg>
+          <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 14 8 14s8-8.75 8-14a8 8 0 0 0-8-8z"/></svg>
           Location
         </div>
         <span class="detail-value">Cologne</span>
       </div>
-    </div>
+    </section>
 
     <!-- Stack -->
-    <div class="section" style="--delay: 0.22s">
-      <div class="section-label">Stack</div>
+    <section class="section" style="--delay: 0.22s" aria-labelledby="stack-heading">
+      <h2 class="section-label" id="stack-heading">Stack</h2>
 
       <div class="stack-row">
         <div class="stack-icon-wrap ic-blue">
-          <svg class="stack-icon sk-blue" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <svg class="stack-icon sk-blue" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
         <div class="stack-text">
           <div class="stack-label">Languages</div>
@@ -392,27 +426,27 @@
 
       <div class="stack-row">
         <div class="stack-icon-wrap ic-green">
-          <svg class="stack-icon sk-green" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M2 12c0 2.21 4.48 4 10 4s10-1.79 10-4"/><path d="M2 12v6c0 2.21 4.48 4 10 4s10-1.79 10-4v-6"/></svg>
+          <svg class="stack-icon sk-green" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M2 12c0 2.21 4.48 4 10 4s10-1.79 10-4"/><path d="M2 12v6c0 2.21 4.48 4 10 4s10-1.79 10-4v-6"/></svg>
         </div>
         <div class="stack-text">
-          <div class="stack-label">Kubernetes & Containers</div>
+          <div class="stack-label">Kubernetes &amp; Containers</div>
           <div class="stack-sub">k8s · Helm · Docker · Kubebuilder · ArgoCD</div>
         </div>
       </div>
 
       <div class="stack-row">
         <div class="stack-icon-wrap ic-purple">
-          <svg class="stack-icon sk-purple" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="stack-icon sk-purple" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
         </div>
         <div class="stack-text">
-          <div class="stack-label">Backend & APIs</div>
+          <div class="stack-label">Backend &amp; APIs</div>
           <div class="stack-sub">HTTP · REST · SQL · JWT · OAuth2 · OpenAPI</div>
         </div>
       </div>
 
       <div class="stack-row">
         <div class="stack-icon-wrap ic-orange">
-          <svg class="stack-icon sk-orange" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg class="stack-icon sk-orange" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <div class="stack-text">
           <div class="stack-label">Observability</div>
@@ -422,7 +456,7 @@
 
       <div class="stack-row">
         <div class="stack-icon-wrap ic-red">
-          <svg class="stack-icon sk-red" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg class="stack-icon sk-red" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <div class="stack-text">
           <div class="stack-label">Security</div>
@@ -432,17 +466,17 @@
 
       <div class="stack-row">
         <div class="stack-icon-wrap ic-teal">
-          <svg class="stack-icon sk-teal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <svg class="stack-icon sk-teal" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         </div>
         <div class="stack-text">
-          <div class="stack-label">Tooling & Scripting</div>
+          <div class="stack-label">Tooling &amp; Scripting</div>
           <div class="stack-sub">Bash · Git · Linux · CI/CD · Make · Terraform</div>
         </div>
       </div>
 
-    </div>
+    </section>
 
-  </div>
+  </main>
 
 </body>
 </html>
